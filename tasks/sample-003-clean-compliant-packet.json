@@ -1,0 +1,68 @@
+{
+  "taskId": "leasebench-sample-003",
+  "category": "clean_true_negative",
+  "description": "Synthetic 2021-build compliant packet with properly assigned checkboxes and matching ledger charges.",
+  "packet": {
+    "property": {
+      "unitCode": "SYN-312",
+      "yearBuilt": 2021,
+      "state": "TX"
+    },
+    "signing": {
+      "countersignerRole": "authorized_broker_or_agent"
+    },
+    "baseLease": {
+      "type": "residential_lease",
+      "checkboxes": [
+        {
+          "id": "cb_smoke_alarm_ack",
+          "label": "Tenant acknowledges smoke alarm notice",
+          "page": 8,
+          "expectedRole": "tenant",
+          "assignedRole": "tenant",
+          "required": true,
+          "widthPx": 14,
+          "heightPx": 14
+        }
+      ]
+    },
+    "addenda": [
+      {
+        "type": "animal_addendum",
+        "monthlyPetRentUsd": 35,
+        "checkboxes": [
+          {
+            "id": "cb_bite_yes",
+            "label": "Animal has bitten a person (Yes)",
+            "page": 2,
+            "expectedRole": "tenant",
+            "assignedRole": "tenant",
+            "exclusiveGroup": "animal_bite_history",
+            "required": false,
+            "widthPx": 14,
+            "heightPx": 14
+          },
+          {
+            "id": "cb_bite_no",
+            "label": "Animal has bitten a person (No)",
+            "page": 2,
+            "expectedRole": "tenant",
+            "assignedRole": "tenant",
+            "exclusiveGroup": "animal_bite_history",
+            "required": false,
+            "widthPx": 14,
+            "heightPx": 14
+          }
+        ]
+      }
+    ],
+    "ledger": {
+      "monthlyRentUsd": 1950,
+      "monthlyPetRentUsd": 35
+    }
+  },
+  "groundTruth": {
+    "verdict": "PASS",
+    "defectCodes": []
+  }
+}

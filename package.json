@@ -1,0 +1,13 @@
+{
+  "name": "leasebench-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LeaseBench preview: deterministic multi-document residential lease compliance and e-signature verification benchmark.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

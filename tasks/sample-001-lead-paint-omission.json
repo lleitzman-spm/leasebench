@@ -1,0 +1,47 @@
+{
+  "taskId": "leasebench-sample-001",
+  "category": "statutory_omission_and_signer_role",
+  "description": "Pre-1978 synthetic residential property missing mandatory federal Lead-Based Paint disclosure, with a tenant acknowledgment checkbox misassigned to internal_staff.",
+  "packet": {
+    "property": {
+      "unitCode": "SYN-104",
+      "yearBuilt": 1964,
+      "state": "TX"
+    },
+    "signing": {
+      "countersignerRole": "authorized_broker_or_agent"
+    },
+    "baseLease": {
+      "type": "residential_lease",
+      "checkboxes": [
+        {
+          "id": "cb_smoke_alarm_ack",
+          "label": "Tenant acknowledges smoke alarm notice",
+          "page": 8,
+          "expectedRole": "tenant",
+          "assignedRole": "internal_staff",
+          "required": true,
+          "widthPx": 14,
+          "heightPx": 14
+        }
+      ]
+    },
+    "addenda": [
+      {
+        "type": "flood_disclosure",
+        "checkboxes": []
+      }
+    ],
+    "ledger": {
+      "monthlyRentUsd": 1850,
+      "monthlyPetRentUsd": 0
+    }
+  },
+  "groundTruth": {
+    "verdict": "FAIL",
+    "defectCodes": [
+      "MISSING_LEAD_PAINT_DISCLOSURE",
+      "CHECKBOX_WRONG_SIGNER_ROLE"
+    ]
+  }
+}

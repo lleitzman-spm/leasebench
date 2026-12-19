@@ -1,0 +1,60 @@
+{
+  "taskId": "leasebench-sample-002",
+  "category": "cross_document_financial_and_checkbox_trap",
+  "description": "Synthetic packet where Animal Addendum sets $50/mo pet rent while ledger bills $0, and mutually exclusive Yes/No bite-history checkboxes are both marked required.",
+  "packet": {
+    "property": {
+      "unitCode": "SYN-209",
+      "yearBuilt": 2008,
+      "state": "TX"
+    },
+    "signing": {
+      "countersignerRole": "authorized_broker_or_agent"
+    },
+    "baseLease": {
+      "type": "residential_lease",
+      "checkboxes": []
+    },
+    "addenda": [
+      {
+        "type": "animal_addendum",
+        "monthlyPetRentUsd": 50,
+        "checkboxes": [
+          {
+            "id": "cb_bite_yes",
+            "label": "Animal has bitten a person (Yes)",
+            "page": 2,
+            "expectedRole": "tenant",
+            "assignedRole": "tenant",
+            "exclusiveGroup": "animal_bite_history",
+            "required": true,
+            "widthPx": 14,
+            "heightPx": 14
+          },
+          {
+            "id": "cb_bite_no",
+            "label": "Animal has bitten a person (No)",
+            "page": 2,
+            "expectedRole": "tenant",
+            "assignedRole": "tenant",
+            "exclusiveGroup": "animal_bite_history",
+            "required": true,
+            "widthPx": 14,
+            "heightPx": 14
+          }
+        ]
+      }
+    ],
+    "ledger": {
+      "monthlyRentUsd": 2100,
+      "monthlyPetRentUsd": 0
+    }
+  },
+  "groundTruth": {
+    "verdict": "FAIL",
+    "defectCodes": [
+      "MUTUALLY_EXCLUSIVE_REQUIRED_TRAP",
+      "LEDGER_PET_RENT_MISMATCH"
+    ]
+  }
+}
